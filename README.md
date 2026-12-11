@@ -4,9 +4,15 @@ An n8n workflow that reads customer feedback from a Google Sheet, classifies eac
 
 Built for a product management assignment.
 
-## File
+## Files
 
 - [`customer_feedback_weekly_summary.json`](customer_feedback_weekly_summary.json): the exported workflow, ready to import into n8n.
+- [`docs/Writeup_Customer_Feedback_Agent.pdf`](docs/Writeup_Customer_Feedback_Agent.pdf): write-up covering the problem, the user, what the agent got wrong and what I would change, with screenshots of the workflow and email.
+- [`docs/Evaluation_15_Hand_Labels.xlsx`](docs/Evaluation_15_Hand_Labels.xlsx): my hand labels on 15 rows compared with the agent's labels.
+
+## Results
+
+On 15 hand-labelled rows: theme 93%, sentiment 93%, severity 67%, overall 84% (38 of 45 labels). See the write-up for the failure analysis.
 
 ## How it works
 
@@ -44,4 +50,4 @@ Both LLM calls use Groq (free tier):
 
 ## Privacy
 
-This export contains no API keys, credential IDs, sheet IDs or personal email addresses. Customer names and emails are stripped by the guardrail node before any LLM call.
+This export contains no API keys, credential IDs, sheet IDs or personal email addresses. Customer names and emails are stripped by the guardrail node before any LLM call. The test dataset is synthetic, so any names, emails or phone numbers in the evaluation sheet are made up (some rows deliberately hide personal data in the feedback text to test the guardrail).
